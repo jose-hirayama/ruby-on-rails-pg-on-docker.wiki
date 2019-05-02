@@ -26,12 +26,17 @@ id, created_at, updated_atは自動で作成される
 `$ rake db:migrate`
 
 #### 結果の確認
-`rake db:migrate:status`
+`$ rake db:migrate:status`
 
 #### ロールバック
-`rake db:rollback`  
+`$ rake db:rollback`  
 downが実行されるっぽい
 
 ### その他
-
 https://qiita.com/zaru/items/cde2c46b6126867a1a64
+
+## rails console
+コマンドラインでRailsアプリケーションとやり取りすることができる  
+実行する環境を指定することも可能  
+※データを変えたく無いときは`--sandbox`を指定する  
+`$ rails console -e staging`
