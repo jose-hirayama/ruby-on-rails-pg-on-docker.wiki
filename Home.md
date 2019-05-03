@@ -13,12 +13,7 @@ Welcome to the ruby-on-rails-pg-on-docker wiki!
 Rails からデータベースのテーブルを管理（テーブル定義の作成・変更を行うファイル）するためのファイル  
 DDLを書かなくてもテーブルの作成、削除カラムの追加、削除などができる
 
-### model
-`$ rails generate model 名前 [カラム名:型] [オプション]`  
-モデルとマイグレーションファイルを作成するコマンド  
-id, created_at, updated_atは自動で作成される
-
-### 指定できる型
+#### 指定できる型
 binary  
 boolean  
 date  
@@ -31,6 +26,40 @@ string
 text  
 time  
 timestamp  
+
+#### Foreign Key
+`t.references`で接続先のテーブルを指定し、`foreign_key: true`でFKを貼る  
+カラム名は自動で「テーブル名＋_id」になる
+```Ruby
+class CreateTasks < ActiveRecord::Migration[5.2]
+  def change
+      create_table :tasks do |t|
+      t.references :user, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end
+```  
+任意のカラム名にしたい場合は下記  
+```Ruby
+class CreateTasks < ActiveRecord::Migration[5.2]
+  def change
+      create_table :tasks do |t|
+      t.references :registered_user
+
+      t.timestamps
+
+      add_foreign_key :tasks, :users, colmun: :registered_user_id
+    end
+  end
+end
+```
+
+### model
+`$ rails generate model 名前 [カラム名:型] [オプション]`  
+モデルとマイグレーションファイルを作成するコマンド  
+id, created_at, updated_atは自動で作成される
 
 ### generateで作成したファイルを消したいとき
 `$ rails destroy 名前`
