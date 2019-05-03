@@ -18,6 +18,20 @@ DDLを書かなくてもテーブルの作成、削除カラムの追加、削�
 モデルとマイグレーションファイルを作成するコマンド  
 id, created_at, updated_atは自動で作成される
 
+### 指定できる型
+binary  
+boolean  
+date  
+datetime  
+decimal  
+float  
+integer  
+primary_key  
+string  
+text  
+time  
+timestamp  
+
 ### generateで作成したファイルを消したいとき
 `$ rails destroy 名前`
 
