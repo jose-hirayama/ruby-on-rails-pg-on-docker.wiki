@@ -92,7 +92,7 @@ MVCのMにあたる
 id, created_at, updated_atは自動で作成される
 
 #### validates
-DBに持つ項目のバリデーションはmodelのvalidatesで行う
+DBに持つ項目のバリデーションはmodelのvalidatesで行う   
 [Active Recordバリデーション - RAILS GUIDES](https://railsguides.jp/active_record_validations.html)
 
 ### generateで作成したファイルを消したいとき
