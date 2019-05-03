@@ -1,6 +1,6 @@
 Welcome to the ruby-on-rails-pg-on-docker wiki!
 
-# 学習Log
+# Ruby on Rails
 ## rails generate
 色々なファイルを作成するコマンド  
 `generate`は`g`に省略できる
