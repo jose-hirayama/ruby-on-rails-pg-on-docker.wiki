@@ -74,14 +74,6 @@ class CreateTaskToLabels < ActiveRecord::Migration[5.2]
 end
 ```
 
-### model
-`$ rails generate model 名前 [カラム名:型] [オプション]`  
-モデルとマイグレーションファイルを作成するコマンド  
-id, created_at, updated_atは自動で作成される
-
-### generateで作成したファイルを消したいとき
-`$ rails destroy 名前`
-
 ### マイグレーション実行
 作成したマイグレーションファイルから実際のDBに作成するには下記のコマンドを実行する  
 `$ rake db:migrate`
@@ -92,6 +84,19 @@ id, created_at, updated_atは自動で作成される
 #### ロールバック
 `$ rake db:rollback`  
 downが実行されるっぽい
+
+### model
+MVCのMにあたる   
+`$ rails generate model 名前 [カラム名:型] [オプション]`  
+モデルとマイグレーションファイルを作成するコマンド  
+id, created_at, updated_atは自動で作成される
+
+#### validates
+DBに持つ項目のバリデーションはmodelのvalidatesで行う
+[Active Recordバリデーション - RAILS GUIDES](https://railsguides.jp/active_record_validations.html)
+
+### generateで作成したファイルを消したいとき
+`$ rails destroy 名前`
 
 ### その他
 https://qiita.com/zaru/items/cde2c46b6126867a1a64
