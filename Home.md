@@ -55,6 +55,7 @@ class CreateTasks < ActiveRecord::Migration[5.2]
   end
 end
 ```
+[参考](https://suin.io/547)
 
 ### model
 `$ rails generate model 名前 [カラム名:型] [オプション]`  
