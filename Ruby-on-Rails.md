@@ -49,9 +49,9 @@ class CreateTasks < ActiveRecord::Migration[5.2]
       t.references :registered_user
 
       t.timestamps
-
-      add_foreign_key :tasks, :users, colmun: :registered_user_id
     end
+
+    add_foreign_key :tasks, :users, column: :registered_user_id
   end
 end
 ```
