@@ -57,6 +57,23 @@ end
 ```
 [参考](https://suin.io/547)
 
+### ON DELETE CASCADE
+```Ruby
+class CreateTaskToLabels < ActiveRecord::Migration[5.2]
+  def change
+    create_table :task_to_labels do |t|
+      t.references :task, :null => false
+      t.references :label, :null => false
+
+      t.timestamps
+    end
+
+    add_foreign_key :task_to_labels, :tasks, on_delete: :cascade
+    add_foreign_key :task_to_labels, :labels, on_delete: :cascade
+  end
+end
+```
+
 ### model
 `$ rails generate model 名前 [カラム名:型] [オプション]`  
 モデルとマイグレーションファイルを作成するコマンド  
